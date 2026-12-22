@@ -57,14 +57,13 @@ def turn_stats(summary):
 
 
 def first_error_turn(summary):
-    errors = 0
     results = turn_stats(summary)
 
-    for turn_dicts in results:
-        if turn_dicts['errors'] > 0:
-            errors += turn_dicts['errors']
+    for turn_dict in results:
+        if turn_dict['errors'] != 0:
+            return turn_dict['turn']
 
-    return None if errors == 0 else errors
+    return None
 
 
 def total_calls(summary):
