@@ -194,16 +194,13 @@ def run_coding_agent(task, model, workspace, max_turns=12):
     for turns in range(max_turns):
         reply = model.chat(messages, tools=tool_specs())
 
-        if turns == max_turns - 1:
-            return f"Stopped after {max_turns} turns without an answer."
-
         if reply['stop_reason'] != "tool_use":
-
             if reply['content']:
                 return text_of(reply)
 
             return f"the model stopped without an answer (stop_reason={reply['stop_reason']})."
 
-        messages.append({"role": "assistant", "content": "reply['content']"})
-
+        messages.append({"role": "assistant", "content": reply['content']})
         messages.append(turn_results(workspace, reply))
+
+    return f"Stopped after {max_turns} turns without an answer."
