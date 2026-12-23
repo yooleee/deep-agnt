@@ -9,11 +9,11 @@ def build_prompt(question, docs, k=3):
 
     embeddings = embedder.embed([question] + texts)
     
-    question_embeddings = embeddings[0]
+    question_embedding = embeddings[0]
     doc_embeddings = embeddings[1:]
 
     for i, embedding in enumerate(doc_embeddings):
-        similarity = cosine(question_embeddings, embedding)
+        similarity = cosine(question_embedding, embedding)
         similarities.append((i, similarity))
 
     ranked = sorted(similarities, key=lambda i: i[1])
