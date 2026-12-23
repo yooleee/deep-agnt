@@ -6,17 +6,16 @@ def parse_model_json(reply):
     if reply is None:
         return None
 
-    json_start = reply.find("{")
-    json_end = reply.rfind("}")
-
-    json_output = reply[json_start:json_end+1]
-            
     try:
-        if isinstance(json.loads(json_output), dict):
-            return json.loads(json_output)
-        
+        parsed = json.loads(reply)
+
+        if isinstance(parsed, dict):
+            return parsed
+
     except json.JSONDecodeError:
         return None
+
+    return None
 
 def validate_response(raw, schema):
     """Parse and validate a model's JSON reply against a {field: type} schema.
