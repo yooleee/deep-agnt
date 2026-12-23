@@ -9,9 +9,7 @@ def parse_trace_line(line):
 
 
 def turn_stats(summary):
-    results = []
-    current_turn = None
-    turn_dict = None
+    results = {}
 
     for line in summary.splitlines():
         parsed = parse_trace_line(line)
@@ -21,18 +19,15 @@ def turn_stats(summary):
 
         turn, content = parsed
 
-        if turn != current_turn:
-            if turn_dict is not None:
-                results.append(turn_dict)
-
-            current_turn = turn
-        
-            turn_dict = {
-            'turn': turn,
-            'stop': None,
-            'in': 0, 'out': 0,
-            'errors': 0
+        if turn not in results:
+            results[turn] = {
+                'turn': turn,
+                'stop': None,
+                'in': 0, 'out': 0,
+                'errors': 0
             }
+
+        turn_dict = results[turn]
 
         if content.startswith('stop'):
             parts = content.split()
@@ -49,11 +44,7 @@ def turn_stats(summary):
         elif content.startswith('> tool_result error'):
             turn_dict['errors'] += 1
 
-    
-    if turn_dict is not None:
-        results.append(turn_dict)
-
-    return results
+    return [results[turn] for turn in sorted(results)]
 
 
 def first_error_turn(summary):
