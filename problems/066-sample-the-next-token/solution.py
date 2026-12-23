@@ -47,4 +47,4 @@ def sample(probs, u):
         if u < running_total:
             return i
             
-    return last
+    return latest
