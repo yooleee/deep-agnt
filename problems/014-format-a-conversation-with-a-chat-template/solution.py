@@ -25,4 +25,6 @@ def format_for_training(messages):
         return messages
 
     else:
-        return messages
+        return "\n".join(
+            f"{message['role']}: {message['content']}" for message in messages
+            )
