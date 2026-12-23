@@ -44,11 +44,11 @@ def assemble(events):
                     continue
 
                 else: 
-                    r["tool_calls"].append({
+                    block["tool_call"] = {
                         "id": block["id"],
                         "name": block["name"],
                         "input": parse
-                        })
+                        }
 
         elif kind == "message_delta":
             r["stop_reason"] = event["delta"]["stop_reason"]
@@ -64,6 +64,9 @@ def assemble(events):
         block = blocks[index]
         if block["type"] == "text":
                 r["text"] += block["buffer"]
+
+        elif "tool_call" in block:
+            r['tool_calls'].append(block['tool_call'])
 
 
     return r
