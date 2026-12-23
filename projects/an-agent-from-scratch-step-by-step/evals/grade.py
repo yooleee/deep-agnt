@@ -1,6 +1,6 @@
 def parse_trace_line(line):
 
-    if line[0] != "[":
+    if not line.startswith("["):
         return None
 
    
