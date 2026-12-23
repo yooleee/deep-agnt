@@ -4,12 +4,6 @@ def strip_fence(text):
     if not text.startswith("```"):
         return text
 
-    for char in text:
-        if char == '{':
-            start = text.index(char)
-        if char == '}':
-            stop = text.index(char)
-
     lines = text.splitlines()
     lines = lines[1:]
 
