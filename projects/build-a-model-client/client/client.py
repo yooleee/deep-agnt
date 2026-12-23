@@ -32,7 +32,7 @@ def send(client, text):
 
 def send_json(client, prompt, schema):
     json_object = ask_json(
-        lambda msgs: call(client, client['history']),
+        lambda msgs: call(client, msgs),
          prompt, schema)
 
     return json_object
