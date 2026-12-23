@@ -10,7 +10,7 @@ def format_chat(messages):
         return messages
 
     else:
-        return messages
+        return "\n".join(f"{message['role']}: {message['content']}" for message in messages)
 
 
 def format_for_training(messages):
@@ -25,6 +25,4 @@ def format_for_training(messages):
         return messages
 
     else:
-        return "\n".join(
-            f"{message['role']}: {message['content']}" for message in messages
-            )
+        return "\n".join(f"{message['role']}: {message['content']}" for message in messages)
