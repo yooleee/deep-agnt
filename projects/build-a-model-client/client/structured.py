@@ -10,7 +10,13 @@ def strip_fence(text):
         if char == '}':
             stop = text.index(char)
 
-    return text[start:stop+1]
+    lines = text.splitlines()
+    lines = lines[1:]
+
+    if lines and lines[-1].strip() == "```":
+        lines = lines[:-1]
+
+    return "\n".join(lines).strip()
 
 
 import json
