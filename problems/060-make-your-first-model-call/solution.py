@@ -8,7 +8,7 @@ def first_call(llm, question, system, max_tokens=100):
         )
 
     return {
-        "text": response.text,
+        "text": response.text.strip(),
         "stop_reason": response.stop_reason,
         "input_tokens": response.usage.input_tokens,
         "output_tokens": response.usage.output_tokens
