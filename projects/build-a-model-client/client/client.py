@@ -24,7 +24,7 @@ def send(client, text):
 
     messages = client['history'] + [user_message(text)]
 
-    response, _ = ask_whole(lambda msgs: call(client, messages), messages)
+    response, _ = ask_whole(lambda msgs: call(client, msgs), messages)
     client['history'] = add_turn(client['history'], text, response)
 
     return response
