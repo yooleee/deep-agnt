@@ -31,7 +31,7 @@ def validate_response(raw, schema):
         return None
 
     for key in schema:
-        if key in parsed_raw and not isinstance(parsed_raw[key], bool):
+        if key in parsed_raw and not(schema[key] is int and isinstance(parsed_raw[key], bool)):
             if isinstance(parsed_raw[key], schema[key]):
                 output[key] = parsed_raw[key]
         else:
