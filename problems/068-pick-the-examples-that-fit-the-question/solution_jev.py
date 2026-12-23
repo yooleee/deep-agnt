@@ -3,8 +3,8 @@ def pick_examples(question, pool, k=2):
     evals = {}
 
     criteria = [
-        "Completely urelated",
-        "Somewhat urelated",
+        "Completely unrelated",
+        "Somewhat unrelated",
         "Similar topic",
         "Somewhat relevant customer issue",
         "Highly relevant customer issue"
